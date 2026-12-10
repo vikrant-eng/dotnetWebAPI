@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:5175
+
+### Issue a bootstrap admin token
+POST {{baseUrl}}/api/auth/token
+Content-Type: application/json
+
+{"username":"admin","password":"<configured-bootstrap-password>"}
+
+### Replace with accessToken from the response
+@token = <jwt>
+
+### Page through users
+GET {{baseUrl}}/api/users?page=1&pageSize=20&search=ada&sortBy=name&descending=false
+Authorization: Bearer {{token}}
+
+### Create a user
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"Ada Lovelace","email":"ada@example.com"}
