@@ -5,4 +5,4 @@
 *.user
 *.suo
 *.log
-appsettings.*.local.json
+# appsettings.*.local.json
